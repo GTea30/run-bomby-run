@@ -27,8 +27,6 @@ func _init() -> void:
 func _ready() -> void:
 	self.scene_manager = SceneManager.new(self);
 
-	if self.options.set_volume.connect(_on_options_set_volume):
-		print("options set volume connect error");
 	if self.options.closing.connect(_on_options_closing):
 		print("options closing connect error");
 
