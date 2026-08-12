@@ -4,7 +4,6 @@ extends Object
 # ## doc comment
 # ---
 # signals
-signal play_sfx(sfx: SfxAudio.Sfx);
 # enums
 enum SceneEnum {
 	START_SCENE,
@@ -51,7 +50,6 @@ func load_new_scene(scene: SceneEnum) -> void:
 	if current_scene:
 		self.current_scene.change_scene.disconnect(_on_current_scene_change_scene);
 		self.current_scene.open_options.disconnect(_on_current_scene_open_options);
-		self.current_scene.play_sfx.disconnect(_on_current_scene_play_sfx);
 		self.current_scene.queue_free();
 
 	self.current_scene = new_scene;
@@ -59,8 +57,6 @@ func load_new_scene(scene: SceneEnum) -> void:
 		print("Current Scene: Change Scene connection error");
 	if self.current_scene.open_options.connect(_on_current_scene_open_options):
 		print("Current Scene: Open Options connection error");
-	if self.current_scene.play_sfx.connect(_on_current_scene_play_sfx):
-		print ("Current Scene: Play SFX connection error");
 
 func _on_current_scene_change_scene(new_scene: SceneEnum) -> void:
 	self.load_new_scene(new_scene);
@@ -75,8 +71,5 @@ func show_current_scene() -> void:
 	if self.current_scene is Game:
 		var	current_game_screen: Game = self.current_scene as Game;
 		current_game_screen.toggle_pause();
-
-func _on_current_scene_play_sfx(sfx: SfxAudio.Sfx) -> void:
-	self.play_sfx.emit(sfx);
 
 # inner classes

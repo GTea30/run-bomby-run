@@ -14,6 +14,7 @@
 - Edited player sprites
 - Brand-new tile sprites
 - New UI
+- Music!
 
 ## Bug Fixes
 - Fixed game state bugs, such as states triggering their enter code multiple times (responsible for rounds not incrementing correctly)

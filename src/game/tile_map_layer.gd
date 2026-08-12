@@ -34,8 +34,6 @@ func _ready() -> void:
 
 func init_data() -> void:
 	for cell in self.get_used_cells():
-		if cell == Vector2i(11, 2):
-			print("Flor Tile 01");
 		var tile: TileData = self.get_cell_tile_data(cell);
 		if tile.terrain == 2:
 			self.data[cell] = MapTileID.FLOOR;

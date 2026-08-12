@@ -7,7 +7,8 @@ extends CanvasLayer
 @warning_ignore_start("unused_signal")
 signal change_scene(scene: SceneManager.SceneEnum);
 signal open_options();
-signal play_sfx(sfx: SfxAudio.Sfx)
+signal play_sfx(sfx: SfxAudio.Sfx);
+signal play_music(sfx: MusicAudio.Music);
 @warning_ignore_restore("unused_signal")
 # enums
 # constants

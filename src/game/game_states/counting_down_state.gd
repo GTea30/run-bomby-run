@@ -42,7 +42,8 @@ func update(delta: float) -> void:
 	var diff_2: float = abs(current_time - 1.0);
 
 	if diff_1 <= 0.01 || diff_2 <= 0.01:
-		self.game.play_sfx.emit(SfxAudio.Sfx.COUNTDOWN_BEEP);
+		# self.game.play_sfx.emit(SfxAudio.Sfx.COUNTDOWN_BEEP);
+		AudioManager.sfx_audio.play_sound(SfxAudio.Sfx.COUNTDOWN_BEEP);
 
 	self.game.decrement_score(delta);
 
