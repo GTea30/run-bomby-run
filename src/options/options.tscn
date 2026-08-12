@@ -101,12 +101,10 @@ step = 0.01
 value = 1.0
 
 [node name="Label2" type="Label" parent="Menu/Audio/Audio" unique_id=524124664]
-visible = false
 layout_mode = 2
 text = "Music Volume"
 
 [node name="Music Volume" type="HSlider" parent="Menu/Audio/Audio" unique_id=1642924057]
-visible = false
 layout_mode = 2
 max_value = 1.0
 step = 0.01
