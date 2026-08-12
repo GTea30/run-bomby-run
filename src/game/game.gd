@@ -34,6 +34,7 @@ var wires: Array[Node]
 @onready var player: Player = $Player;
 @onready var timer: Timer = $Timer;
 @onready var label: Label = $Label;
+@onready var game_start_label: Label = $GameStartLabel;
 @onready var tile_map_layer: MapBG = $TileMapLayer;
 
 @onready var explosion_timer: Timer = $ExplosionTimer;
@@ -46,9 +47,8 @@ var wires: Array[Node]
 #    _enter_tree()
 func _ready() -> void:
 	var actors: Array[Actor] = self._pack_actors();
-	self.map = Map.new(tile_map_layer, actors);
-	self.state_machine = StateMachine.new(StartGameState.new(self));
 
+	self.map = Map.new(tile_map_layer, actors);
 	for enemy in self.enemies:
 		enemy.set_map(self.map);
 		if enemy.request_move.connect(_on_actor_request_move):
@@ -60,6 +60,7 @@ func _ready() -> void:
 		if err:
 			printerr(err);
 
+	self.state_machine = StateMachine.new(StartGameState.new(self));
 	if self.explosion_timer.timeout.connect(_on_explosion_timer_timeout):
 		print("Explosion Timer: Timeout connect error!");
 	if self.player.to_explode.connect(_on_player_to_explode):
@@ -96,7 +97,8 @@ func _on_player_to_explode() -> void:
 	self.timer.start();
 	self.state_machine.remove_current_state();
 	self.state_machine.push_state(CountingDownState.new(self));
-	self.play_sfx.emit(SfxAudio.Sfx.COUNTDOWN_BEEP);
+	# self.play_sfx.emit(SfxAudio.Sfx.COUNTDOWN_BEEP);
+	AudioManager.sfx_audio.play_sound(SfxAudio.Sfx.COUNTDOWN_BEEP);
 
 func _on_timer_timeout() -> void:
 	self.counting_down = false;
@@ -160,7 +162,8 @@ func trigger_explosion() -> void:
 	new_explosion.position = coord;
 	self.add_child(new_explosion);
 	new_explosion.play();
-	self.play_sfx.emit(SfxAudio.Sfx.EXPLOSION);
+	# self.play_sfx.emit(SfxAudio.Sfx.EXPLOSION);
+	AudioManager.sfx_audio.play_sound(SfxAudio.Sfx.EXPLOSION);
 
 func set_enemy_pause(new_paused: bool) -> void:
 	for enemy in self.enemies:

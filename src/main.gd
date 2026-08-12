@@ -14,6 +14,7 @@ var scene_manager: SceneManager;
 # @onready variables
 @onready var options: Options = $Options;
 @onready var sfx_audio: SfxAudio = $SFXAudio;
+@onready var music_audio: MusicAudio = $MusicAudio;
 # ---
 # _static_init()
 # remaining static methods
@@ -25,8 +26,6 @@ func _init() -> void:
 #    _enter_tree()
 func _ready() -> void:
 	self.scene_manager = SceneManager.new(self);
-	if self.scene_manager.play_sfx.connect(_on_scene_manager_play_sfx):
-		print("Scene manager play sfx connect error");
 
 	if self.options.set_volume.connect(_on_options_set_volume):
 		print("options set volume connect error");
@@ -40,6 +39,9 @@ func _ready() -> void:
 # remaining methods
 func _on_scene_manager_play_sfx(sfx: SfxAudio.Sfx) -> void:
 	self.sfx_audio.play_sound(sfx);
+
+func _on_scene_manager_play_music(music: MusicAudio.Music) -> void:
+	self.music_audio.play_music(music);
 
 func _on_options_set_volume(sfx_volume: float) -> void:
 	self.sfx_audio.volume_linear = sfx_volume;

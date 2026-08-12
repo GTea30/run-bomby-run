@@ -25,6 +25,8 @@ func _init(init_game: Game) -> void:
 # remaining public methods
 func enter() -> void:
 	print(self.name);
+	# self.game.play_music.emit(MusicAudio.Music.MAIN_THEME);
+	AudioManager.music_audio.play_music(MusicAudio.Music.MAIN_THEME);
 	pass;
 
 func exit() -> void:

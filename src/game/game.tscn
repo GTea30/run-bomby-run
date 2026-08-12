@@ -121,22 +121,22 @@ sources/0 = SubResource("TileSetAtlasSource_etvrb")
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a55my"]
 load_path = "res://.godot/imported/blue_palette.png-2f5968fb0900718a61b221aad2513915.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_htx8b"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ueio8"]
 resource_local_to_scene = true
 shader = ExtResource("7_clwl7")
 shader_parameter/palette = SubResource("CompressedTexture2D_a55my")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ueio8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_etvrb"]
 resource_local_to_scene = true
 shader = ExtResource("7_clwl7")
 shader_parameter/palette = ExtResource("7_6kr85")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_etvrb"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xniy2"]
 resource_local_to_scene = true
 shader = ExtResource("7_clwl7")
 shader_parameter/palette = ExtResource("8_clwl7")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xniy2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_80fip"]
 resource_local_to_scene = true
 shader = ExtResource("7_clwl7")
 shader_parameter/palette = ExtResource("9_7r0dx")
@@ -158,22 +158,22 @@ metadata/_edit_lock_ = true
 position = Vector2(312, 168)
 
 [node name="Enemy" parent="." unique_id=75402593 node_paths=PackedStringArray("target") instance=ExtResource("4_wqvko")]
-material = SubResource("ShaderMaterial_htx8b")
+material = SubResource("ShaderMaterial_ueio8")
 position = Vector2(214, 105)
 target = NodePath("../Player")
 
 [node name="Enemy2" parent="." unique_id=643866313 node_paths=PackedStringArray("target") instance=ExtResource("4_wqvko")]
-material = SubResource("ShaderMaterial_ueio8")
+material = SubResource("ShaderMaterial_etvrb")
 position = Vector2(406, 233)
 target = NodePath("../Player")
 
 [node name="Enemy3" parent="." unique_id=1086499719 node_paths=PackedStringArray("target") instance=ExtResource("4_wqvko")]
-material = SubResource("ShaderMaterial_etvrb")
+material = SubResource("ShaderMaterial_xniy2")
 position = Vector2(249, 268)
 target = NodePath("../Player")
 
 [node name="Enemy4" parent="." unique_id=468633409 node_paths=PackedStringArray("target") instance=ExtResource("4_wqvko")]
-material = SubResource("ShaderMaterial_xniy2")
+material = SubResource("ShaderMaterial_80fip")
 position = Vector2(376, 76)
 target = NodePath("../Player")
 
@@ -218,3 +218,20 @@ texture = ExtResource("13_ueio8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=242588551]
 position = Vector2(312, 172)
+
+[node name="GameStartLabel" type="Label" parent="." unique_id=1243224590]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_jhw8o")
+horizontal_alignment = 1
+vertical_alignment = 1

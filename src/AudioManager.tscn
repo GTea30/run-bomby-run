@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2lqfnpcrnbia"]
+
+[ext_resource type="Script" uid="uid://bhy2j7t65cr76" path="res://src/audio_manager.gd" id="1_4cn0m"]
+[ext_resource type="Script" uid="uid://b508840f01k4m" path="res://src/music_audio.gd" id="2_yrmir"]
+[ext_resource type="Script" uid="uid://c3etg5q1rkgxv" path="res://src/sfx_audio.gd" id="3_ht8ya"]
+
+[node name="AudioManager" type="Node" unique_id=139802141]
+script = ExtResource("1_4cn0m")
+
+[node name="MusicAudio" type="AudioStreamPlayer" parent="." unique_id=171065894]
+script = ExtResource("2_yrmir")
+metadata/_custom_type_script = "uid://b508840f01k4m"
+
+[node name="SfxAudio" type="AudioStreamPlayer" parent="." unique_id=169935935]
+script = ExtResource("3_ht8ya")
+metadata/_custom_type_script = "uid://c3etg5q1rkgxv"
