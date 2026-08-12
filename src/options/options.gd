@@ -5,7 +5,6 @@ extends Control
 # ---
 # signals
 signal closing;
-signal set_volume(sfx_volume: float);
 # enums
 # constants
 # static variables
