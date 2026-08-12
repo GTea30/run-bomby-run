@@ -33,11 +33,12 @@ var music_volume: float;
 # remaining static methods
 # overridden built-in virtual methods:
 func _init() -> void:
-	self.load_settings();
-	self.set_settings();
+	pass;
 
 #    _enter_tree()
 func _ready() -> void:
+	self.load_settings();
+	self.set_settings();
 	self.set_menu_nodes();
 	if self.resolution_node.item_selected.connect(_on_resolution_node_item_selected):
 		print("Resolution node item selected connection error");
@@ -52,6 +53,9 @@ func _ready() -> void:
 
 	if self.sfx_volume_node.value_changed.connect(_on_sfx_volume_node_value_changed):
 		print("SFX Volume Node Value Changed Connection Error");
+
+	if self.music_volume_node.value_changed.connect(_on_music_volume_node_value_changed):
+		print("Music Volume Node Value Changed Connection Error");
 
 #    _process()
 #    _physics_process()
@@ -91,8 +95,9 @@ func load_settings() -> void:
 		self.window_mode = new_window_mode;
 
 		var new_sfx_volume: float = self.settings.get_value("Audio", "sfx_volume");
+		var new_music_volume: float = self.settings.get_value("Audio", "music_volume");
 		self.sfx_volume = new_sfx_volume;
-		self.music_volume = new_sfx_volume;
+		self.music_volume = new_music_volume;
 
 func set_menu_nodes() -> void:
 	match self.resolution:
@@ -123,8 +128,9 @@ func set_settings() -> void:
 		"Exclusive Fullscreen":
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false);
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN);
-	
-	self.set_volume.emit(self.sfx_volume);
+
+	AudioManager.sfx_audio.volume_linear = self.sfx_volume;
+	AudioManager.music_audio.volume_linear = self.music_volume;
 	self.queue_redraw();
 
 func _on_resolution_node_item_selected(index: int) -> void:
@@ -142,7 +148,12 @@ func _on_window_mode_item_selected(index: int) -> void:
 
 
 func _on_sfx_volume_node_value_changed(value: float) -> void:
+	AudioManager.sfx_audio.volume_linear = value;
 	self.sfx_volume = value;
+
+func _on_music_volume_node_value_changed(value: float) -> void:
+	AudioManager.music_audio.volume_linear = value;
+	self.music_volume = value;
 
 func _on_close_button_pressed() -> void:
 	self.closing.emit();
