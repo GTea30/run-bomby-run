@@ -14,6 +14,9 @@ config/name="Run Bomby Run"
 config/version="0.3.0"
 run/main_scene="uid://brfjdyw5gtwqd"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://nyrkdgfjo38a"
 config/icon="uid://c48mqgmkobb01"
 
 [autoload]
@@ -44,6 +47,8 @@ window/size/mode="Exclusive Fullscreen"
 window/size/resizable=false
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+mouse_cursor/custom_image="uid://ygby5iuk18h6"
+mouse_cursor/custom_image_hotspot=Vector2(6, 6)
 
 [filesystem]
 
