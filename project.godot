@@ -57,6 +57,7 @@ import/blender/enabled=false
 [gui]
 
 fonts/dynamic_fonts/use_oversampling=false
+theme/custom="uid://dimq1w3s4buar"
 
 [input]
 
