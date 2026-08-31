@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bfs0glifs2pi4"
+path="res://.godot/imported/laserLarge_001.ogg-9ae2ab078cca269437afc464b02902bc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Audio/Sci-fi pack/laserLarge_001.ogg"
+dest_files=["res://.godot/imported/laserLarge_001.ogg-9ae2ab078cca269437afc464b02902bc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

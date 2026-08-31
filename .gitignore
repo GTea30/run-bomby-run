@@ -2,4 +2,6 @@
 .godot/
 /android/
 out/
-assets/
+assets/**
+!assets/**/
+!assets/**/*.import

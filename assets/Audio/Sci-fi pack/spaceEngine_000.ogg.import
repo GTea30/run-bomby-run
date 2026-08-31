@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cfuvoxmakpcj5"
+path="res://.godot/imported/spaceEngine_000.ogg-25edcddf5aa76ced9229887a632b179f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Audio/Sci-fi pack/spaceEngine_000.ogg"
+dest_files=["res://.godot/imported/spaceEngine_000.ogg-25edcddf5aa76ced9229887a632b179f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
