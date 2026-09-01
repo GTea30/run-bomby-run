@@ -3,8 +3,7 @@ extends Node
 # ## doc comment
 
 # signals
-signal controls_changed(i: InputEvent, a: String);
-signal new_controller_layout;
+signal controls_changed;
 # enums
 # constants
 # static variables
@@ -13,7 +12,7 @@ signal new_controller_layout;
 var current_layout: int = 2:
 	set(new_layout):
 		current_layout = new_layout;
-		self.new_controller_layout.emit();
+		self.controls_changed.emit();
 
 var microsoft_index: Dictionary[int, String] = {
 	0: "A",
@@ -31,7 +30,9 @@ var microsoft_index: Dictionary[int, String] = {
 	12: "D-pad Down",
 	13: "D-pad Left",
 	14: "D-pad Right",
-	15: "Share"
+	15: "Share",
+	30: "LT",
+	31: "RT",
 };
 
 var sony_index: Dictionary[int, String] = {
@@ -51,7 +52,9 @@ var sony_index: Dictionary[int, String] = {
 	13: "D-pad Left",
 	14: "D-pad Right",
 	15: "Microphone",
-	20: "Touchpad"
+	20: "Touchpad",
+	30: "L2",
+	31: "R2",
 };
 
 var nintendo_index: Dictionary[int, String] = {
@@ -69,7 +72,9 @@ var nintendo_index: Dictionary[int, String] = {
 	12: "D-pad Down",
 	13: "D-pad Left",
 	14: "D-pad Right",
-	15: "Capture"
+	15: "Capture",
+	30: "ZL",
+	31: "ZR"
 };
 
 var pad_index: Array[Dictionary] = [self.microsoft_index, self.sony_index, self.nintendo_index];
@@ -106,7 +111,7 @@ func assign_button(i: InputEvent, action_string: String) -> void:
 
 	InputMap.action_add_event(action_string, i);
 
-	self.new_controller_layout.emit();
+	self.controls_changed.emit();
 
 func get_keycode_string(i: InputEventKey) -> String:
 	var keycode: int = DisplayServer.keyboard_get_keycode_from_physical(i.physical_keycode);

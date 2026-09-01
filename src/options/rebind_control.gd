@@ -52,7 +52,7 @@ func _ready() -> void:
 			self.pad_event = input_event;
 
 	self._rename_inputs();
-	ControlsManager.new_controller_layout.connect(_on_controls_manager_new_controller_layout);
+	ControlsManager.controls_changed.connect(_on_controls_manager_new_controller_layout);
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -95,9 +95,9 @@ func _set_pad_names() -> String:
 
 func _set_axis_names(input_event: InputEventJoypadMotion) -> String:
 	if input_event.axis == 4:
-		return "L Trigger"
+		return ControlsManager.get_controller_string(30);
 	if input_event.axis == 5:
-		return "R Trigger"
+		return ControlsManager.get_controller_string(31);
 
 	var input_method: String = "";
 	var input_value: String = "";
