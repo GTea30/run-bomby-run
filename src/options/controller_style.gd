@@ -17,7 +17,10 @@ extends OptionButton
 #    _init()
 #    _enter_tree()
 func _ready() -> void:
-	self.item_selected.connect(on_item_selected);
+	var item_selected_err := self.item_selected.connect(on_item_selected) as Error;
+	if item_selected_err:
+		push_error("Error when connecting to item selected");
+
 #    _process()
 #    _physics_process()
 #    remaining virtual methods

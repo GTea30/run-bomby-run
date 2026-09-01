@@ -52,7 +52,9 @@ func _ready() -> void:
 			self.pad_event = input_event;
 
 	self._rename_inputs();
-	ControlsManager.controls_changed.connect(_on_controls_manager_new_controller_layout);
+	var controls_changed_err := ControlsManager.controls_changed.connect(_on_controls_manager_new_controller_layout) as Error;
+	if controls_changed_err:
+		push_error("Error connecting to ControlsManager controls_changed signal");
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():

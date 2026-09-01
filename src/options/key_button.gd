@@ -4,8 +4,6 @@ extends Button
 # ## doc comment
 
 # signals
-signal new_key(key: InputEvent);
-
 # enums
 enum InputType {
 	KEYBOARD_MOUSE,
@@ -29,8 +27,9 @@ var action_string: String = "";
 #    _init()
 #    _enter_tree()
 func _ready() -> void:
-	self.pressed.connect(_on_pressed);
-	pass;
+	var pressed_err := self.pressed.connect(_on_pressed) as Error;
+	if pressed_err:
+		push_error("Error on connecting to button press");
 
 #    _physics_process()
 #    remaining virtual methods
