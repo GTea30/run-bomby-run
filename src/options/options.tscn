@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://dimq1w3s4buar" path="res://src/resources/theme.tres" id="1_c14cj"]
 [ext_resource type="Script" uid="uid://d3thu07ostqit" path="res://src/options/options.gd" id="2_hh8hj"]
+[ext_resource type="PackedScene" uid="uid://drpn35ped0vqj" path="res://src/options/rebind_control.tscn" id="3_i7jnv"]
+[ext_resource type="Script" uid="uid://d4c1jlfqe1bss" path="res://src/options/controller_style.gd" id="3_lbppm"]
 
 [sub_resource type="Theme" id="Theme_hh8hj"]
 
@@ -34,12 +36,13 @@ offset_right = 113.0
 offset_bottom = 75.5
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 0
+current_tab = 2
 clip_tabs = false
 switch_on_drag_hover = false
 use_hidden_tabs_for_min_size = true
 
 [node name="Video" type="MarginContainer" parent="Menu" unique_id=2146177682]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -87,6 +90,7 @@ metadata/_tab_index = 1
 
 [node name="Audio" type="VBoxContainer" parent="Menu/Audio" unique_id=1120437834]
 layout_mode = 2
+size_flags_vertical = 4
 
 [node name="Label" type="Label" parent="Menu/Audio/Audio" unique_id=1683765153]
 layout_mode = 2
@@ -110,19 +114,69 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
+[node name="Controls" type="MarginContainer" parent="Menu" unique_id=721150833]
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Controls" unique_id=1551218865]
+layout_mode = 2
+
+[node name="ControllerType" type="HBoxContainer" parent="Menu/Controls/VBoxContainer" unique_id=910837702]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Menu/Controls/VBoxContainer/ControllerType" unique_id=1278114972]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Controller Style:"
+
+[node name="OptionButton" type="OptionButton" parent="Menu/Controls/VBoxContainer/ControllerType" unique_id=1116833133]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Microsoft"
+popup/item_0/id = 0
+popup/item_1/text = "Sony"
+popup/item_1/id = 1
+popup/item_2/text = "Nintendo"
+popup/item_2/id = 2
+script = ExtResource("3_lbppm")
+
+[node name="HSeparator" type="HSeparator" parent="Menu/Controls/VBoxContainer" unique_id=243714701]
+layout_mode = 2
+
+[node name="RebindContainer5" parent="Menu/Controls/VBoxContainer" unique_id=2048345182 instance=ExtResource("3_i7jnv")]
+layout_mode = 2
+action_name = "Move Up"
+
+[node name="RebindContainer6" parent="Menu/Controls/VBoxContainer" unique_id=1016974372 instance=ExtResource("3_i7jnv")]
+layout_mode = 2
+action_name = "Move Down"
+
+[node name="RebindContainer7" parent="Menu/Controls/VBoxContainer" unique_id=70522929 instance=ExtResource("3_i7jnv")]
+layout_mode = 2
+action_name = "Move Left"
+
+[node name="RebindContainer8" parent="Menu/Controls/VBoxContainer" unique_id=1239345892 instance=ExtResource("3_i7jnv")]
+layout_mode = 2
+action_name = "Move Right"
+
+[node name="RebindContainer9" parent="Menu/Controls/VBoxContainer" unique_id=195633217 instance=ExtResource("3_i7jnv")]
+layout_mode = 2
+action_name = "Explode"
+
 [node name="CloseButton" type="Button" parent="." unique_id=1328391682]
 layout_mode = 0
-offset_left = 413.0
-offset_top = 99.0
-offset_right = 448.0
-offset_bottom = 129.0
+offset_left = 455.0
+offset_top = 48.0
+offset_right = 490.0
+offset_bottom = 78.0
 theme = SubResource("Theme_hh8hj")
 text = "X"
 
 [node name="SaveButton" type="Button" parent="." unique_id=1357073546]
 layout_mode = 0
-offset_left = 376.0
-offset_top = 256.0
-offset_right = 448.0
-offset_bottom = 280.0
+offset_left = 418.0
+offset_top = 308.0
+offset_right = 490.0
+offset_bottom = 332.0
 text = "Save"

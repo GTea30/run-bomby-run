@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://drpn35ped0vqj"]
+
+[ext_resource type="Script" uid="uid://bfngrxmurrxat" path="res://src/options/rebind_control.gd" id="1_6fl5t"]
+[ext_resource type="Script" uid="uid://xqrvfhxnl8mh" path="res://src/options/key_button.gd" id="2_apkkk"]
+
+[node name="RebindContainer" type="HBoxContainer" unique_id=2048345182 node_paths=PackedStringArray("label", "key_button", "pad_button")]
+size_flags_vertical = 4
+alignment = 1
+script = ExtResource("1_6fl5t")
+label = NodePath("Label")
+key_button = NodePath("KeyButton")
+pad_button = NodePath("PadButton")
+
+[node name="Label" type="Label" parent="." unique_id=1273085386]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 2
+text = "action"
+
+[node name="KeyButton" type="Button" parent="." unique_id=846522361]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Unassigned"
+script = ExtResource("2_apkkk")
+
+[node name="PadButton" type="Button" parent="." unique_id=1214270391]
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Unassigned"
+script = ExtResource("2_apkkk")
+type = 1

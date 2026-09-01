@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://c1tn60yodjddv" path="res://assets/radio_checked.png" id="3_l8s2x"]
 [ext_resource type="Texture2D" uid="uid://bqdtwjk5eexvs" path="res://assets/radio_unchecked.png" id="4_pq20n"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w47vf"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kox2r"]
 border_width_top = 2
 border_color = Color(0.30529857, 0.29293716, 0.2899652, 1)
@@ -19,6 +21,7 @@ Button/styles/hover = ExtResource("1_oi6g0")
 Button/styles/normal = ExtResource("1_oi6g0")
 Button/styles/pressed = ExtResource("1_oi6g0")
 CheckButton/styles/normal = ExtResource("1_oi6g0")
+HSeparator/styles/separator = SubResource("StyleBoxEmpty_w47vf")
 HSlider/icons/grabber = ExtResource("2_pq20n")
 HSlider/icons/grabber_highlight = ExtResource("2_pq20n")
 HSlider/styles/slider = SubResource("StyleBoxFlat_kox2r")
